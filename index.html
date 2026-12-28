@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Aparna Vastra</title><link rel="icon" href="/aparna-vastra-preview/mark.svg" type="image/svg+xml">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:1rem;font:1.05rem/1.5 system-ui,sans-serif;color:#2B1023;text-align:center;padding:1rem}img{width:230px}p{max-width:22rem;margin:0}</style></head>
+<body><img src="/aparna-vastra-preview/logo.svg" alt="Aparna Vastra"><p id="say">Opening the shop…</p><noscript>Please turn on JavaScript to see this preview.</noscript>
+<script>
+(async () => {
+  const say = (t) => { document.getElementById('say').textContent = t; };
+  if (!('serviceWorker' in navigator)) return say('Please open this link in Chrome or Safari.');
+  // Normally this page shows once, for a moment. Counting stops it from reloading forever.
+  const [n, at] = (sessionStorage.getItem('boot') || '0,0').split(',').map(Number), again = Date.now() - at < 15000 ? n : 0;
+  if (again > 2) return say('This page did not load. Please close the tab and open the link again.');
+  sessionStorage.setItem('boot', `${again + 1},${Date.now()}`);
+  try {
+    await navigator.serviceWorker.register('/aparna-vastra-preview/sw.js', { scope: '/aparna-vastra-preview/' });
+    await navigator.serviceWorker.ready;
+    location.reload();
+  } catch (e) { console.error(e); say('Please open this link in the latest Chrome or Safari.'); }
+})();
+</script></body></html>
